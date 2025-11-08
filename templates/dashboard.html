@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Chips Section -->
+    <div class="chips-container">
+        <h2><i class="fas fa-magic"></i> Power Chips</h2>
+        <div class="chips-grid">
+            <div class="chip-card" onclick="useChip('triple_captain')">
+                <i class="fas fa-crown"></i>
+                <h3>Triple Captain</h3>
+                <p>Captain gets 3x points instead of 2x</p>
+                <span class="chip-status" id="triple_captain_status">Available</span>
+            </div>
+            <div class="chip-card" onclick="useChip('bench_boost')">
+                <i class="fas fa-rocket"></i>
+                <h3>Bench Boost</h3>
+                <p>All 15 players score points</p>
+                <span class="chip-status" id="bench_boost_status">Available</span>
+            </div>
+            <div class="chip-card" onclick="useChip('free_hit')">
+                <i class="fas fa-baseball-ball"></i>
+                <h3>Free Hit</h3>
+                <p>Make unlimited transfers for one match</p>
+                <span class="chip-status" id="free_hit_status">Available</span>
+            </div>
+            <div class="chip-card" onclick="useChip('wildcard')">
+                <i class="fas fa-exchange-alt"></i>
+                <h3>Wildcard</h3>
+                <p>Make unlimited free transfers</p>
+                <span class="chip-status" id="wildcard_status">Available</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <i class="fas fa-trophy"></i>
+            <div class="stat-info">
+                <h3 id="totalPoints">0</h3>
+                <p>Total Points</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div class="stat-info">
+                <h3 id="teamSize">0/11</h3>
+                <p>Team Size</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-coins"></i>
+            <div class="stat-info">
+                <h3 id="budget">₹100.0</h3>
+                <p>Budget Left</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-medal"></i>
+            <div class="stat-info">
+                <h3 id="rank">-</h3>
+                <p>Overall Rank</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <div id="playersSection" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Players</h2>
+                <div class="filters">
+                    <select id="teamFilter">
+                        <option value="">All Teams</option>
+                        <option value="CSK">CSK</option>
+                        <option value="MI">MI</option>
+                        <option value="RCB">RCB</option>
+                        <option value="KKR">KKR</option>
+                        <option value="DC">DC</option>
+                        <option value="PBKS">PBKS</option>
+                        <option value="RR">RR</option>
+                        <option value="SRH">SRH</option>
+                        <option value="GT">GT</option>
+                        <option value="LSG">LSG</option>
+                    </select>
+                    <select id="roleFilter">
+                        <option value="">All Roles</option>
+                        <option value="Batsman">Batsman</option>
+                        <option value="Bowler">Bowler</option>
+                        <option value="All-rounder">All-rounder</option>
+                        <option value="Wicket-keeper">Wicket-keeper</option>
+                    </select>
+                </div>
+            </div>
+            <div id="playersGrid" class="players-grid"></div>
+        </div>
+
+        <div id="teamSection" class="section hidden">
+            <div class="section-header">
+                <h2><i class="fas fa-trophy"></i> My Team</h2>
+                <button class="btn-secondary" onclick="autoPickTeam()">
+                    <i class="fas fa-magic"></i> Auto Pick
+                </button>
+            </div>
+            <div id="teamGrid" class="team-grid"></div>
+        </div>
+
+        <div id="leaderboardSection" class="section hidden">
+            <div class="section-header">
+                <h2><i class="fas fa-medal"></i> Leaderboard</h2>
+            </div>
+            <div id="leaderboardTable" class="leaderboard-table"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+        loadPlayers();
+        loadMyTeam();
+        updateStats();
+    });
+</script>
+{% endblock %}
